@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopCart | Premium Online Shopping</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --primary-dark: #2667cc;
+            --secondary: #ff006e;
+            --accent: #8338ec;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #38b000;
+            --warning: #ffbe0b;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0005e;
+            border-color: #e0005e;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(58, 134, 255, 0.1) 0%, rgba(131, 56, 236, 0.05) 100%);
+            top: -300px;
+            right: -200px;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            border: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .product-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-category {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin: 10px 0;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating .rating-number {
+            color: var(--gray);
+            margin-left: 5px;
+        }
+        
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .card-buttons .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            background: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            margin: 60px 0;
+        }
+        
+        .newsletter-title {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-form .form-control {
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form .btn {
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background-color: #1a1a2e;
+            color: #b0b7c3;
+            padding-top: 60px;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .payment-methods img {
+            height: 30px;
+            margin-right: 10px;
+        }
+        
+        .badge-new {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .badge-discount {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--success);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: var(--border-radius);
+            border: none;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border-bottom: none;
+            padding: 25px 30px;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid var(--light-gray);
+            padding: 20px 30px;
+        }
+        
+        .product-quantity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .card-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .newsletter-section {
+                padding: 40px 20px;
+            }
+        }
+        
+        /* Animation for elements */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shopping-cart me-2"></i>ShopCart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-bag me-1"></i> Cart <span class="badge bg-secondary rounded-pill" id="cartCount">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="#" class="btn btn-primary btn-sm mt-2 mt-lg-0" data-bs-toggle="modal" data-bs-target="#signupModal">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content fade-in-up">
+                    <span class="hero-badge">Limited Time Offer: Get 30% Off on New Arrivals</span>
+                    <h1 class="hero-title">Products for Every Lifestyle</h1>
+                    <p class="hero-subtitle">From cutting-edge electronics to stylish fashion and home essentials, ShopCart brings you the best products with exceptional quality and unbeatable prices. Experience shopping redefined.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#products" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+                        <a href="#categories" class="btn btn-outline-primary">Browse Categories</a>
+                    </div>
+                    <div class="mt-5 d-flex flex-wrap gap-5">
+                        <div>
+                            <h3 class="fw-bold">10K+</h3>
+                            <p class="text-muted">Happy Customers</p>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold">2K+</h3>
+                            <p class="text-muted">Premium Products</p>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold">24/7</h3>
+                            <p class="text-muted">Customer Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Online Shopping" class="img-fluid rounded-3 shadow-lg">
+                        <div class="position-absolute bottom-0 start-0 bg-white p-4 rounded-3 shadow m-4" style="max-width: 250px;">
+                            <h5 class="fw-bold mb-2">Flash Sale</h5>
+                            <p class="text-muted small mb-2">Limited time offer on electronics</p>
+                            <div class="d-flex align-items-center">
+                                <span class="text-primary fw-bold fs-4">40% OFF</span>
+                                <span class="ms-2 text-decoration-line-through text-muted">$599</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h5>Free Shipping</h5>
+                        <p class="text-muted">Free delivery on orders over $50</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Secure Payment</h5>
+                        <p class="text-muted">100% secure payment processing</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>24/7 Support</h5>
+                        <p class="text-muted">Dedicated customer support team</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h5>Easy Returns</h5>
+                        <p class="text-muted">30-day return policy on all items</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Featured Products</h2>
+                    <p class="text-muted">Discover our handpicked selection of premium products</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <span class="badge-new">NEW</span>
+                            <span class="badge-discount">-20%</span>
+                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="product-img" alt="Professional Camera">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="product-category">Electronics</div>
+                            <h5 class="product-title">Professional DSLR Camera</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-number">(4.5)</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="product-price">$899.99</div>
+                                <div class="text-muted text-decoration-line-through">$1,099.99</div>
+                            </div>
+                            <p class="text-muted small mb-3">24.2MP sensor, 4K video, with 18-55mm lens</p>
+                            <div class="card-buttons">
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#productModal1">View Details</button>
+                                <button class="btn btn-primary" onclick="addToCart('Professional DSLR Camera', 899.99)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <span class="badge-discount">-15%</span>
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="product-img" alt="Wireless Headphones">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="product-category">Audio</div>
+                            <h5 class="product-title">Premium Wireless Headphones</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-number">(4.0)</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="product-price">$199.99</div>
+                                <div class="text-muted text-decoration-line-through">$229.99</div>
+                            </div>
+                            <p class="text-muted small mb-3">Noise cancellation, 30hr battery, premium sound</p>
+                            <div class="card-buttons">
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#productModal2">View Details</button>
+                                <button class="btn btn-primary" onclick="addToCart('Premium Wireless Headphones', 199.99)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <span class="badge-new">NEW</span>
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" class="product-img" alt="Smart Watch">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="product-category">Wearables</div>
+                            <h5 class="product-title">Smart Watch Pro Series 5</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-number">(5.0)</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="product-price">$349.99</div>
+                            </div>
+                            <p class="text-muted small mb-3">Health monitoring, GPS, water resistant, 7-day battery</p>
+                            <div class="card-buttons">
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#productModal3">View Details</button>
+                                <button class="btn btn-primary" onclick="addToCart('Smart Watch Pro Series 5', 349.99)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary btn-lg">View All Products <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="newsletter-section">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="newsletter-title">Stay Updated with Our Latest Offers</h2>
+                        <p>Subscribe to our newsletter and be the first to know about exclusive deals, new arrivals, and special promotions.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="newsletter-form mt-4 mt-lg-0">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Enter your email address" required>
+                                <button class="btn btn-secondary" type="submit">Subscribe</button>
+                            </div>
+                            <p class="mt-3 small opacity-75">By subscribing, you agree to our Privacy Policy and consent to receive updates.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <h5 class="mb-4">
+                        <i class="fas fa-shopping-cart me-2"></i>ShopCart
+                    </h5>
+                    <p class="mb-4">Your premier destination for quality products and exceptional shopping experiences. We're committed to bringing you the best products with outstanding customer service.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5>Customer Service</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-3"></i> 123 Shopping Street, NYC
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-3"></i> +1 (555) 123-4567
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-3"></i> support@shopcart.com
+                        </li>
+                    </ul>
+                    <div class="payment-methods mt-4">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196565.png" alt="PayPal">
+                        <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="Apple Pay">
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <div class="container">
+                    <p class="mb-0">&copy; 2024 ShopCart. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal 1 -->
+    <div class="modal fade" id="productModal1" tabindex="-1" aria-labelledby="productModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModal1Label">Professional DSLR Camera</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="img-fluid rounded" alt="Professional Camera">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <span class="badge bg-success me-2">-20% OFF</span>
+                                <span class="badge bg-primary">Bestseller</span>
+                            </div>
+                            <h3 class="mb-3">Professional DSLR Camera</h3>
+                            <div class="mb-3">
+                                <span class="h3 text-primary">$899.99</span>
+                                <span class="text-muted text-decoration-line-through ms-2">$1,099.99</span>
+                            </div>
+                            <div class="mb-4">
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="rating-number">(4.5) 128 Reviews</span>
+                                </div>
+                                <p class="text-success"><i class="fas fa-check-circle me-2"></i>In Stock - Ready to Ship</p>
+                            </div>
+                            <p class="mb-4">Capture stunning photos and videos with this professional-grade DSLR camera. Features a 24.2MP CMOS sensor, 4K UHD video recording, and a versatile 18-55mm lens. Perfect for both amateur photographers and professionals.</p>
+                            <div class="mb-4">
+                                <h6>Key Features:</h6>
+                                <ul>
+                                    <li>24.2MP APS-C CMOS Sensor</li>
+                                    <li>4K UHD Video Recording at 30fps</li>
+                                    <li>3.0" Vari-angle Touchscreen LCD</li>
+                                    <li>Built-in Wi-Fi and Bluetooth</li>
+                                    <li>45-point All Cross-type AF System</li>
+                                </ul>
+                            </div>
+                            <div class="product-quantity mb-4">
+                                <label class="me-3 fw-bold">Quantity:</label>
+                                <button class="quantity-btn" onclick="updateQuantity('qty1', -1)">-</button>
+                                <input type="text" class="quantity-input" id="qty1" value="1" readonly>
+                                <button class="quantity-btn" onclick="updateQuantity('qty1', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="addToCart('Professional DSLR Camera', 899.99, document.getElementById('qty1').value)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal 2 -->
+    <div class="modal fade" id="productModal2" tabindex="-1" aria-labelledby="productModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModal2Label">Premium Wireless Headphones</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" class="img-fluid rounded" alt="Wireless Headphones">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <span class="badge bg-success me-2">-15% OFF</span>
+                                <span class="badge bg-primary">Premium</span>
+                            </div>
+                            <h3 class="mb-3">Premium Wireless Headphones</h3>
+                            <div class="mb-3">
+                                <span class="h3 text-primary">$199.99</span>
+                                <span class="text-muted text-decoration-line-through ms-2">$229.99</span>
+                            </div>
+                            <div class="mb-4">
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span class="rating-number">(4.0) 89 Reviews</span>
+                                </div>
+                                <p class="text-success"><i class="fas fa-check-circle me-2"></i>In Stock - Ready to Ship</p>
+                            </div>
+                            <p class="mb-4">Experience premium sound quality with these wireless headphones featuring active noise cancellation, 30-hour battery life, and comfortable over-ear design. Perfect for music lovers, travelers, and professionals.</p>
+                            <div class="mb-4">
+                                <h6>Key Features:</h6>
+                                <ul>
+                                    <li>Active Noise Cancellation</li>
+                                    <li>30-hour Battery Life</li>
+                                    <li>Premium Sound Quality</li>
+                                    <li>Comfortable Over-Ear Design</li>
+                                    <li>Bluetooth 5.0 Connectivity</li>
+                                </ul>
+                            </div>
+                            <div class="product-quantity mb-4">
+                                <label class="me-3 fw-bold">Quantity:</label>
+                                <button class="quantity-btn" onclick="updateQuantity('qty2', -1)">-</button>
+                                <input type="text" class="quantity-input" id="qty2" value="1" readonly>
+                                <button class="quantity-btn" onclick="updateQuantity('qty2', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="addToCart('Premium Wireless Headphones', 199.99, document.getElementById('qty2').value)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartItems">
+                                <!-- Cart items will be added here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-end mt-4">
+                        <h5>Total: $<span id="cartTotal">0.00</span></h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Shopping cart functionality
+        let cart = [];
+        let cartCount = 3; // Initial cart count
+        
+        function addToCart(productName, price, quantity = 1) {
+            // Add to cart
+            cart.push({name: productName, price: price, quantity: parseInt(quantity)});
+            
+            // Update cart count
+            cartCount += parseInt(quantity);
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            // Show success message
+            showAlert(`${productName} added to cart!`, 'success');
+            
+            // Close modal if open
+            const modal = bootstrap.Modal.getInstance(document.getElementById('productModal1') || 
+                                                      document.getElementById('productModal2') || 
+                                                      document.getElementById('productModal3'));
+            if (modal) modal.hide();
+        }
+        
+        function updateQuantity(inputId, change) {
+            const input = document.getElementById(inputId);
+            let value = parseInt(input.value) + change;
+            if (value < 1) value = 1;
+            input.value = value;
+        }
+        
+        function showAlert(message, type) {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Add to page
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+        
+        // Initialize cart display in modal
+        document.getElementById('cartModal').addEventListener('show.bs.modal', function() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            let total = 0;
+            
+            // Clear previous items
+            cartItemsContainer.innerHTML = '';
+            
+            // Add sample items (in a real app, this would come from the cart array)
+            const sampleItems = [
+                {name: 'Wireless Earbuds', price: 79.99, quantity: 1},
+                {name: 'Phone Case', price: 24.99, quantity: 2},
+                {name: 'USB-C Cable', price: 15.99, quantity: 1}
+            ];
+            
+            // Display items
+            sampleItems.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>$${itemTotal.toFixed(2)}</td>
+                    <td><button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button></td>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+            
+            // Update total
+            document.getElementById('cartTotal').textContent = total.toFixed(2);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate
+        document.querySelectorAll('.product-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
